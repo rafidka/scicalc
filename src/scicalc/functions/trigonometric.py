@@ -10,7 +10,7 @@ import math
 from typing import Union
 
 # Module-level state for angle mode
-_angle_mode = 'degrees'  # Default to degrees for student-friendliness
+_angle_mode = 'radians'  # Default to radians (standard for scientific calculators)
 
 
 def set_angle_mode(mode: str) -> None:
