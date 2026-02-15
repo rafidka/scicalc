@@ -1,20 +1,19 @@
 """
 Main entry point for scicalc.
 
-Provides a basic REPL interface using the parser and evaluator.
-Enhanced REPL with prompt_toolkit will be implemented in Task 5.
+Provides both CLI and enhanced REPL interface.
 """
 
 import sys
 from .evaluator import calculate, Evaluator
+from .repl import start_repl
 
 
 def main():
     """Main entry point for the calculator."""
-    evaluator = Evaluator()
-
     if len(sys.argv) > 1:
-        # Evaluate expression from command line
+        # CLI mode: Evaluate expression from command line
+        evaluator = Evaluator()
         expression = ' '.join(sys.argv[1:])
         try:
             result = calculate(expression, evaluator)
@@ -23,44 +22,55 @@ def main():
             print(f"Error: {e}", file=sys.stderr)
             sys.exit(1)
     else:
-        # Simple REPL (will be enhanced in Task 5)
-        print("scicalc v0.1.0 - Scientific Calculator")
-        print("Type 'quit' or 'exit' to exit, 'help' for help")
-        print()
+        # Enhanced REPL mode with prompt_toolkit
+        try:
+            start_repl()
+        except ImportError:
+            # Fallback to basic REPL if prompt_toolkit not available
+            print("Note: Install prompt_toolkit for enhanced REPL features")
+            print("      pip install prompt-toolkit pygments")
+            print()
+            _basic_repl()
 
-        while True:
-            try:
-                expression = input("scicalc> ").strip()
 
-                if not expression:
-                    continue
+def _basic_repl():
+    """Fallback basic REPL if prompt_toolkit is not available."""
+    evaluator = Evaluator()
+    print("scicalc v0.1.0 - Scientific Calculator")
+    print("Type 'quit' or 'exit' to exit, 'help' for help")
+    print()
 
-                if expression.lower() in ('quit', 'exit', 'q'):
-                    print("Goodbye!")
-                    break
+    while True:
+        try:
+            expression = input("scicalc> ").strip()
 
-                if expression.lower() == 'help':
-                    print("Available operations:")
-                    print("  Basic: +, -, *, /, **, %")
-                    print("  Functions: sin, cos, tan, log, ln, exp, sqrt, abs")
-                    print("  Constants: pi, e, tau")
-                    print("  Variables: Store last result in 'ans'")
-                    print("  Example: 2 + 2 * 3")
-                    print("  Example: sin(pi/2)")
-                    print()
-                    continue
+            if not expression:
+                continue
 
-                result = calculate(expression, evaluator)
-                print(result)
-
-            except KeyboardInterrupt:
-                print("\nGoodbye!")
+            if expression.lower() in ('quit', 'exit', 'q'):
+                print("Goodbye!")
                 break
-            except EOFError:
-                print("\nGoodbye!")
-                break
-            except Exception as e:
-                print(f"Error: {e}")
+
+            if expression.lower() == 'help':
+                print("Available operations:")
+                print("  Basic: +, -, *, /, **, %")
+                print("  Functions: sin, cos, tan, log, ln, exp, sqrt, abs")
+                print("  Constants: pi, e, tau")
+                print("  Variables: Store last result in 'ans'")
+                print()
+                continue
+
+            result = calculate(expression, evaluator)
+            print(result)
+
+        except KeyboardInterrupt:
+            print("\nGoodbye!")
+            break
+        except EOFError:
+            print("\nGoodbye!")
+            break
+        except Exception as e:
+            print(f"Error: {e}")
 
 
 if __name__ == "__main__":
