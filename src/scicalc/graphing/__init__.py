@@ -1,7 +1,9 @@
 """
 Graphing capabilities for the calculator.
 
-To be implemented in Task 6.
+Provides matplotlib-based plotting functionality for mathematical functions.
 """
 
-__all__ = []
+from .plotter import Plotter, plot_function, plot_multiple
+
+__all__ = ['Plotter', 'plot_function', 'plot_multiple']
