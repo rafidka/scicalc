@@ -20,6 +20,7 @@ from pygments.lexer import RegexLexer
 from pygments.token import Token as PygToken
 from .evaluator import Evaluator, calculate
 from .parser import Parser
+from .graphing import Plotter
 
 
 class CalcLexer(RegexLexer):
@@ -58,7 +59,7 @@ class CalcCompleter(Completer):
         # Special commands
         self.commands = [
             'help', 'quit', 'exit', 'clear', 'vars', 'history',
-            'mode', 'save', 'load',
+            'mode', 'save', 'load', 'plot',
         ]
 
         # Constants
@@ -119,6 +120,7 @@ class REPLInterface:
     def __init__(self):
         """Initialize the REPL interface."""
         self.evaluator = Evaluator()
+        self.plotter = Plotter(self.evaluator)
 
         # Setup history file
         history_dir = Path.home() / '.scicalc'
@@ -188,6 +190,7 @@ SPECIAL COMMANDS:
   vars              List all variables
   clear             Clear the screen
   history           Show command history
+  plot <expr>       Plot function(s) - see examples below
   quit, exit        Exit the calculator
 
 EXAMPLES:
@@ -203,11 +206,21 @@ EXAMPLES:
   scicalc> ans * 2
   7.211102550927978
 
+  scicalc> plot sin(x)
+  (Plots sine function from -10 to 10)
+
+  scicalc> plot sin(x), cos(x)
+  (Plots both sine and cosine on same graph)
+
+  scicalc> plot x**2, x**3 [-5,5]
+  (Plots x² and x³ from x=-5 to x=5)
+
 TIPS:
   • Use up/down arrows to navigate history
   • Use Tab to auto-complete functions and variables
   • Expressions follow standard PEMDAS precedence
   • ans automatically stores your last result
+  • Use plot command to visualize functions
 """
         print(help_text)
 
@@ -278,7 +291,69 @@ TIPS:
             self.show_history()
             return True
 
+        elif cmd.startswith('plot '):
+            self.handle_plot(cmd[5:].strip())
+            return True
+
         return False
+
+    def handle_plot(self, args: str):
+        """
+        Handle plot command.
+
+        Usage:
+            plot sin(x)                    # Plot single function
+            plot sin(x), cos(x)            # Plot multiple functions
+            plot x**2 [-5,5]               # Plot with custom range
+            plot sin(x), cos(x) [-pi,pi]   # Multiple functions with range
+        """
+        try:
+            # Parse the arguments
+            # Look for range specification [min,max]
+            x_range = (-10, 10)  # Default range
+
+            import re
+            range_match = re.search(r'\[(-?[\d.]+),\s*(-?[\d.]+)\]', args)
+            if range_match:
+                try:
+                    x_min = float(range_match.group(1))
+                    x_max = float(range_match.group(2))
+                    x_range = (x_min, x_max)
+                    # Remove range specification from args
+                    args = args[:range_match.start()].strip()
+                except ValueError:
+                    print("  ✗ Error: Invalid range format. Use [min,max]")
+                    return
+
+            # Split by comma for multiple expressions
+            expressions = [expr.strip() for expr in args.split(',')]
+
+            if not expressions or not expressions[0]:
+                print("  ✗ Error: No expression provided")
+                print("  Usage: plot <expression> [range]")
+                print("  Example: plot sin(x) [-10,10]")
+                return
+
+            # Plot the function(s)
+            print(f"  Plotting {len(expressions)} function(s) from x={x_range[0]} to x={x_range[1]}...")
+
+            if len(expressions) == 1:
+                self.plotter.plot_function(
+                    expressions[0],
+                    x_range=x_range,
+                    show=True
+                )
+            else:
+                self.plotter.plot_multiple(
+                    expressions,
+                    x_range=x_range,
+                    show=True
+                )
+
+            print("  ✓ Plot displayed")
+
+        except Exception as e:
+            print(f"  ✗ Plot error: {e}")
 
     def evaluate_expression(self, expression: str):
         """Evaluate a mathematical expression."""
