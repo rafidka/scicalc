@@ -10,6 +10,7 @@ from .parser import (
     ASTNode, NumberNode, VariableNode, BinaryOpNode,
     UnaryOpNode, FunctionCallNode, Parser
 )
+from .functions import trigonometric, logarithmic
 
 
 class Evaluator:
@@ -158,49 +159,88 @@ class Evaluator:
                 raise ValueError(f"ceil() takes exactly 1 argument ({len(args)} given)")
             return math.ceil(args[0])
 
-        # Trigonometric functions (basic versions - will be extended in Task 3)
-        elif name in ('sin', 'cos', 'tan', 'asin', 'acos', 'atan'):
+        # Trigonometric functions (Task 3 - comprehensive implementation)
+        elif name == 'sin':
             if len(args) != 1:
-                raise ValueError(
-                    f"{name}() takes exactly 1 argument ({len(args)} given)"
-                )
-            func = getattr(math, name)
-            try:
-                return func(args[0])
-            except (ValueError, TypeError) as e:
-                raise ValueError(f"Error in {name}(): {e}")
+                raise ValueError(f"sin() takes exactly 1 argument ({len(args)} given)")
+            return trigonometric.sin(args[0])
 
-        # Logarithmic functions (basic versions - will be extended in Task 3)
+        elif name == 'cos':
+            if len(args) != 1:
+                raise ValueError(f"cos() takes exactly 1 argument ({len(args)} given)")
+            return trigonometric.cos(args[0])
+
+        elif name == 'tan':
+            if len(args) != 1:
+                raise ValueError(f"tan() takes exactly 1 argument ({len(args)} given)")
+            return trigonometric.tan(args[0])
+
+        elif name == 'asin':
+            if len(args) != 1:
+                raise ValueError(f"asin() takes exactly 1 argument ({len(args)} given)")
+            return trigonometric.asin(args[0])
+
+        elif name == 'acos':
+            if len(args) != 1:
+                raise ValueError(f"acos() takes exactly 1 argument ({len(args)} given)")
+            return trigonometric.acos(args[0])
+
+        elif name == 'atan':
+            if len(args) != 1:
+                raise ValueError(f"atan() takes exactly 1 argument ({len(args)} given)")
+            return trigonometric.atan(args[0])
+
+        elif name == 'atan2':
+            if len(args) != 2:
+                raise ValueError(f"atan2() takes exactly 2 arguments ({len(args)} given)")
+            return trigonometric.atan2(args[0], args[1])
+
+        # Hyperbolic functions (Task 3)
+        elif name == 'sinh':
+            if len(args) != 1:
+                raise ValueError(f"sinh() takes exactly 1 argument ({len(args)} given)")
+            return trigonometric.sinh(args[0])
+
+        elif name == 'cosh':
+            if len(args) != 1:
+                raise ValueError(f"cosh() takes exactly 1 argument ({len(args)} given)")
+            return trigonometric.cosh(args[0])
+
+        elif name == 'tanh':
+            if len(args) != 1:
+                raise ValueError(f"tanh() takes exactly 1 argument ({len(args)} given)")
+            return trigonometric.tanh(args[0])
+
+        # Logarithmic functions (Task 3 - comprehensive implementation)
         elif name == 'log':
             if len(args) == 1:
-                if args[0] <= 0:
-                    raise ValueError("log() argument must be positive")
-                return math.log10(args[0])
+                return logarithmic.log(args[0])
             elif len(args) == 2:
-                if args[0] <= 0 or args[1] <= 0:
-                    raise ValueError("log() arguments must be positive")
-                if args[1] == 1:
-                    raise ValueError("log() base cannot be 1")
-                return math.log(args[0], args[1])
+                return logarithmic.log(args[0], args[1])
             else:
                 raise ValueError(
                     f"log() takes 1 or 2 arguments ({len(args)} given)"
                 )
 
+        elif name == 'log10':
+            if len(args) != 1:
+                raise ValueError(f"log10() takes exactly 1 argument ({len(args)} given)")
+            return logarithmic.log10(args[0])
+
+        elif name == 'log2':
+            if len(args) != 1:
+                raise ValueError(f"log2() takes exactly 1 argument ({len(args)} given)")
+            return logarithmic.log2(args[0])
+
         elif name == 'ln':
             if len(args) != 1:
                 raise ValueError(f"ln() takes exactly 1 argument ({len(args)} given)")
-            if args[0] <= 0:
-                raise ValueError("ln() argument must be positive")
-            return math.log(args[0])
+            return logarithmic.ln(args[0])
 
         elif name == 'exp':
             if len(args) != 1:
                 raise ValueError(f"exp() takes exactly 1 argument ({len(args)} given)")
-            try:
-                return math.exp(args[0])
-            except OverflowError:
-                raise ValueError("Result too large (overflow)")
+            return logarithmic.exp(args[0])
 
         else:
             raise ValueError(f"Unknown function: {name}()")
