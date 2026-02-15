@@ -1,25 +1,67 @@
 """
-Main entry point for the scicalc REPL.
+Main entry point for scicalc.
+
+Provides a basic REPL interface using the parser and evaluator.
+Enhanced REPL with prompt_toolkit will be implemented in Task 5.
 """
 
 import sys
+from .evaluator import calculate, Evaluator
 
 
 def main():
     """Main entry point for the calculator."""
-    print("scicalc v0.1.0")
-    print("Scientific Calculator REPL")
-    print("Type 'help' for assistance or 'quit' to exit")
-    print()
+    evaluator = Evaluator()
 
-    # TODO: Import and start REPL when implemented
-    # from scicalc.repl import start_repl
-    # start_repl()
+    if len(sys.argv) > 1:
+        # Evaluate expression from command line
+        expression = ' '.join(sys.argv[1:])
+        try:
+            result = calculate(expression, evaluator)
+            print(result)
+        except Exception as e:
+            print(f"Error: {e}", file=sys.stderr)
+            sys.exit(1)
+    else:
+        # Simple REPL (will be enhanced in Task 5)
+        print("scicalc v0.1.0 - Scientific Calculator")
+        print("Type 'quit' or 'exit' to exit, 'help' for help")
+        print()
 
-    print("Note: Full REPL functionality will be available in Task 5.")
-    print("Basic calculator core will be implemented in Task 2.")
-    return 0
+        while True:
+            try:
+                expression = input("scicalc> ").strip()
+
+                if not expression:
+                    continue
+
+                if expression.lower() in ('quit', 'exit', 'q'):
+                    print("Goodbye!")
+                    break
+
+                if expression.lower() == 'help':
+                    print("Available operations:")
+                    print("  Basic: +, -, *, /, **, %")
+                    print("  Functions: sin, cos, tan, log, ln, exp, sqrt, abs")
+                    print("  Constants: pi, e, tau")
+                    print("  Variables: Store last result in 'ans'")
+                    print("  Example: 2 + 2 * 3")
+                    print("  Example: sin(pi/2)")
+                    print()
+                    continue
+
+                result = calculate(expression, evaluator)
+                print(result)
+
+            except KeyboardInterrupt:
+                print("\nGoodbye!")
+                break
+            except EOFError:
+                print("\nGoodbye!")
+                break
+            except Exception as e:
+                print(f"Error: {e}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
