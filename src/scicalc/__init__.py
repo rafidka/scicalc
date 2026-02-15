@@ -9,7 +9,7 @@ trigonometric functions, logarithms, exponentials, complex numbers, and graphing
 __version__ = "0.1.0"
 __author__ = "scicalc contributors"
 
-from scicalc.parser import parse_expression
-from scicalc.evaluator import evaluate
+from scicalc.parser import Parser
+from scicalc.evaluator import Evaluator
 
-__all__ = ["parse_expression", "evaluate", "__version__"]
+__all__ = ["Parser", "Evaluator", "__version__"]
