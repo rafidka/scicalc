@@ -10,7 +10,7 @@ from .parser import (
     ASTNode, NumberNode, VariableNode, BinaryOpNode,
     UnaryOpNode, FunctionCallNode, Parser
 )
-from .functions import trigonometric, logarithmic
+from .functions import trigonometric, logarithmic, complex_ops
 
 
 class Evaluator:
@@ -241,6 +241,42 @@ class Evaluator:
             if len(args) != 1:
                 raise ValueError(f"exp() takes exactly 1 argument ({len(args)} given)")
             return logarithmic.exp(args[0])
+
+        # Complex number functions (Task 4)
+        elif name == 'magnitude':
+            if len(args) != 1:
+                raise ValueError(f"magnitude() takes exactly 1 argument ({len(args)} given)")
+            return complex_ops.magnitude(args[0])
+
+        elif name == 'phase':
+            if len(args) == 1:
+                return complex_ops.phase(args[0])
+            elif len(args) == 2:
+                # Second argument is boolean for degrees
+                return complex_ops.phase(args[0], degrees=bool(args[1]))
+            else:
+                raise ValueError(f"phase() takes 1 or 2 arguments ({len(args)} given)")
+
+        elif name == 'conjugate':
+            if len(args) != 1:
+                raise ValueError(f"conjugate() takes exactly 1 argument ({len(args)} given)")
+            return complex_ops.conjugate(args[0])
+
+        elif name == 'to_polar':
+            if len(args) == 1:
+                return complex_ops.to_polar(args[0])
+            elif len(args) == 2:
+                return complex_ops.to_polar(args[0], degrees=bool(args[1]))
+            else:
+                raise ValueError(f"to_polar() takes 1 or 2 arguments ({len(args)} given)")
+
+        elif name == 'from_polar':
+            if len(args) == 2:
+                return complex_ops.from_polar(args[0], args[1])
+            elif len(args) == 3:
+                return complex_ops.from_polar(args[0], args[1], degrees=bool(args[2]))
+            else:
+                raise ValueError(f"from_polar() takes 2 or 3 arguments ({len(args)} given)")
 
         else:
             raise ValueError(f"Unknown function: {name}()")
