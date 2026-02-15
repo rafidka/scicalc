@@ -8,5 +8,6 @@ This package contains implementations of various mathematical functions:
 - complex_ops.py: Complex number operations
 """
 
-# These will be populated as tasks are completed
-__all__ = []
+from scicalc.functions import complex_ops
+
+__all__ = ['complex_ops']
