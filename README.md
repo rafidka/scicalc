@@ -5,20 +5,44 @@
 
 A powerful, user-friendly command-line scientific calculator with REPL (Read-Eval-Print Loop) interface, designed specifically for students in mathematics, physics, chemistry, and engineering.
 
+## Quick Start
+
+```bash
+# Install
+pip install -e .
+
+# Run the calculator
+python -m scicalc
+
+# Try some calculations
+scicalc> 2 + 2
+  = 4.0
+
+scicalc> sin(pi/2)
+  = 1.0
+
+scicalc> sqrt(-16)
+  = 4j
+
+scicalc> help
+[Shows all available commands]
+```
+
 ## Features
 
-### Current Features (v0.1.0)
-- ✅ Project structure and development environment
-- 🚧 Core features in development
+### ✨ Complete Feature Set (v0.1.0)
 
-### Planned Features
-- **Basic Arithmetic**: Addition, subtraction, multiplication, division, exponentiation, modulo
-- **Trigonometric Functions**: sin, cos, tan, asin, acos, atan, atan2, and hyperbolic variants
-- **Logarithms & Exponentials**: ln, log, log_b, exp
-- **Complex Numbers**: Full support for complex arithmetic and operations
-- **Graphing**: Plot functions with matplotlib, export graphs
-- **Interactive REPL**: Command history, syntax highlighting, auto-completion
-- **Variable Storage**: Store and reuse calculations
+All core features are now implemented and ready to use!
+
+- ✅ **Basic Arithmetic**: Addition, subtraction, multiplication, division, exponentiation, modulo
+- ✅ **Trigonometric Functions**: sin, cos, tan, asin, acos, atan, atan2, sinh, cosh, tanh
+- ✅ **Logarithms & Exponentials**: ln, log (base 10), log2, custom base logarithms, exp
+- ✅ **Complex Numbers**: Full support for complex arithmetic, magnitude, phase, conjugate, polar conversion
+- ✅ **Graphing**: Plot functions with matplotlib, multiple functions per plot, export to PNG/PDF/SVG/EPS
+- ✅ **Interactive REPL**: Command history, syntax highlighting, auto-completion, special commands
+- ✅ **Variable Storage**: Store and reuse calculations with the `ans` variable and custom variables
+- ✅ **Mathematical Constants**: pi, e, tau built-in
+- ✅ **Comprehensive Error Handling**: Clear error messages for all operations
 
 ## Installation
 
@@ -58,30 +82,164 @@ python -m scicalc
 scicalc
 ```
 
-### Example Usage (Coming in Future Releases)
+### Example Usage
 
+#### Basic Arithmetic
 ```
 scicalc> 2 + 2
-4
+  = 4.0
 
-scicalc> sin(30)  # degrees by default
-0.5
+scicalc> 2 ** 10
+  = 1024.0
 
+scicalc> (5 + 3) * 2
+  = 16.0
+```
+
+#### Trigonometric Functions
+```
+scicalc> sin(pi/2)
+  = 1.0
+
+scicalc> cos(0)
+  = 1.0
+
+scicalc> tan(pi/4)
+  = 0.9999999999999999
+```
+
+#### Logarithms and Exponentials
+```
 scicalc> log(100)
-2.0
+  = 2.0
 
-scicalc> z = 3 + 4j
-scicalc> abs(z)
-5.0
+scicalc> ln(e)
+  = 1.0
 
-scicalc> plot sin(x), cos(x) from -pi to pi
-[Opens graph window]
+scicalc> exp(1)
+  = 2.718281828459045
+```
 
+#### Complex Numbers
+```
+scicalc> sqrt(-1)
+  = 1j
+
+scicalc> magnitude(3+4j)
+  = 5.0
+
+scicalc> phase(1+1j)
+  = 0.7853981633974483
+```
+
+#### Using Variables
+```
+scicalc> 5 * 3
+  = 15.0
+
+scicalc> ans + 10
+  = 25.0
+
+scicalc> ans ** 2
+  = 625.0
+```
+
+#### Special Commands
+```
 scicalc> help
-[Shows available commands and functions]
+[Shows comprehensive help]
+
+scicalc> vars
+[Lists all variables and constants]
+
+scicalc> history
+[Shows command history]
+
+scicalc> clear
+[Clears the screen]
 
 scicalc> quit
+Goodbye! 👋
 ```
+
+For graphing examples, see [examples/README.md](examples/README.md)
+
+## Function Reference
+
+### Basic Arithmetic
+- `+`, `-`, `*`, `/` - Addition, subtraction, multiplication, division
+- `**` - Exponentiation (e.g., `2**3` = 8)
+- `%` - Modulo (remainder)
+- `()` - Parentheses for grouping
+
+### Trigonometric Functions
+- `sin(x)`, `cos(x)`, `tan(x)` - Basic trig functions (radians)
+- `asin(x)`, `acos(x)`, `atan(x)` - Inverse trig functions
+- `atan2(y, x)` - Two-argument arctangent
+- `sinh(x)`, `cosh(x)`, `tanh(x)` - Hyperbolic functions
+
+### Logarithmic and Exponential
+- `ln(x)` - Natural logarithm (base e)
+- `log(x)` - Base-10 logarithm
+- `log(x, base)` - Custom base logarithm
+- `log2(x)` - Base-2 logarithm
+- `log10(x)` - Base-10 logarithm (same as log)
+- `exp(x)` - Exponential (e^x)
+
+### Complex Number Operations
+- `sqrt(x)` - Square root (returns complex for negative x)
+- `magnitude(z)` - Absolute value/magnitude of complex number
+- `phase(z)` - Phase/argument of complex number (radians)
+- `phase(z, degrees)` - Phase in degrees if second argument is true
+- `conjugate(z)` - Complex conjugate
+- `to_polar(z)` - Convert to polar form (r, θ)
+- `from_polar(r, theta)` - Convert from polar to rectangular
+
+### Other Mathematical Functions
+- `abs(x)` - Absolute value
+- `pow(x, y)` - Power function (same as x**y)
+- `min(a, b, ...)` - Minimum of arguments
+- `max(a, b, ...)` - Maximum of arguments
+- `round(x)` or `round(x, n)` - Round to n decimal places
+- `floor(x)` - Round down to integer
+- `ceil(x)` - Round up to integer
+
+### Constants
+- `pi` - π (3.14159...)
+- `e` - Euler's number (2.71828...)
+- `tau` - τ = 2π (6.28318...)
+- `ans` - Result of last calculation
+
+### Special REPL Commands
+- `help` - Show comprehensive help
+- `vars` - List all variables and constants
+- `history` - Show command history
+- `clear` - Clear the screen
+- `quit`, `exit` - Exit the calculator
+
+## Graphing
+
+Scicalc includes powerful graphing capabilities using matplotlib:
+
+```python
+from scicalc.graphing import plot_function, plot_multiple
+
+# Plot a single function
+plot_function("sin(x)", x_range=(-6.28, 6.28))
+
+# Plot multiple functions
+plot_multiple(
+    ["sin(x)", "cos(x)", "tan(x)"],
+    x_range=(-3.14, 3.14),
+    labels=["Sine", "Cosine", "Tangent"],
+    title="Trig Functions"
+)
+
+# Save to file
+plot_function("x**2", x_range=(-5, 5), save_path="parabola.png")
+```
+
+For more examples, see [examples/graphing_examples.py](examples/graphing_examples.py) and [examples/README.md](examples/README.md).
 
 ## Development
 
@@ -155,18 +313,20 @@ scicalc/
 
 ## Roadmap
 
-### Phase 1: Foundation (Current)
+### ✅ Phase 1: Foundation (Complete)
 - [x] Task 1: Project setup and structure
-- [ ] Task 2: Core parser and evaluator
-- [ ] Task 3: Mathematical functions (trigonometry, logarithms)
+- [x] Task 2: Core parser and evaluator
+- [x] Task 3: Mathematical functions (trigonometry, logarithms)
 
-### Phase 2: Advanced Features
-- [ ] Task 4: Complex numbers support
-- [ ] Task 5: Interactive REPL interface
-- [ ] Task 6: Graphing capabilities
+### ✅ Phase 2: Advanced Features (Complete)
+- [x] Task 4: Complex numbers support
+- [x] Task 5: Interactive REPL interface
+- [x] Task 6: Graphing capabilities
 
-### Phase 3: Polish
-- [ ] Task 7: Integration, documentation, and final testing
+### ✅ Phase 3: Polish (Complete)
+- [x] Task 7: Integration, documentation, and final testing
+
+**Status**: All planned features for v0.1.0 are complete! 🎉
 
 ## Contributing
 
