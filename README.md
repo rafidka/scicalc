@@ -25,6 +25,48 @@ A powerful, user-friendly command-line scientific calculator with REPL (Read-Eva
 - Python 3.9 or higher
 - pip (Python package manager)
 
+### Setting Up a Virtual Environment (Recommended)
+
+Using a virtual environment is **highly recommended** to avoid dependency conflicts and ensure proper package isolation. This prevents errors like:
+- `WARNING: The user site-packages directory is disabled`
+- `error: can't create or remove files in install directory`
+
+#### Option 1: Using venv (built-in)
+
+```bash
+# Create a virtual environment
+python -m venv scicalc-env
+
+# Activate the virtual environment
+# On Linux/macOS:
+source scicalc-env/bin/activate
+# On Windows:
+scicalc-env\Scripts\activate
+
+# You should see (scicalc-env) in your prompt
+```
+
+#### Option 2: Using virtualenv
+
+```bash
+# Install virtualenv if not already installed
+pip install virtualenv
+
+# Create a virtual environment
+virtualenv scicalc-env
+
+# Activate it (same commands as above)
+source scicalc-env/bin/activate  # Linux/macOS
+scicalc-env\Scripts\activate     # Windows
+```
+
+#### Deactivating the Virtual Environment
+
+When you're done working with scicalc:
+```bash
+deactivate
+```
+
 ### Install from Source
 
 ```bash
@@ -175,10 +217,17 @@ plot_multiple(
 
 ### Setting Up Development Environment
 
+It is **strongly recommended** to use a virtual environment for development to maintain clean dependency isolation.
+
 ```bash
 # Clone the repository
 git clone https://github.com/rafidka/scicalc.git
 cd scicalc
+
+# Create and activate a virtual environment (recommended)
+python -m venv venv
+source venv/bin/activate  # On Linux/macOS
+# venv\Scripts\activate   # On Windows
 
 # Install development dependencies
 pip install -e ".[dev]"
@@ -396,6 +445,18 @@ scicalc> log(-1)
    ```
 
 ## Troubleshooting
+
+### Issue: "The user site-packages directory is disabled" or "can't create or remove files"
+
+**Solution**: Use a virtual environment to avoid permission and isolation issues:
+```bash
+python -m venv scicalc-env
+source scicalc-env/bin/activate  # Linux/macOS
+# scicalc-env\Scripts\activate   # Windows
+pip install -e .
+```
+
+This creates an isolated Python environment with its own packages, preventing conflicts with system Python packages.
 
 ### Issue: "No module named prompt_toolkit"
 
